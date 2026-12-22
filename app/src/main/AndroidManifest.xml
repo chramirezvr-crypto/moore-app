@@ -4,19 +4,12 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-<<<<<<< HEAD
         android:name=".App"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
         android:label="Dreamy &amp; Artist"
         android:supportsRtl="true"
         android:theme="@style/App">
-=======
-        android:allowBackup="true"
-        android:label="Dreamy &amp; Artist"
-        android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
->>>>>>> 823a4898ca2d2aacbe9508a2f0f4ce24b92d0704
 
         <activity
             android:name=".MainActivity"

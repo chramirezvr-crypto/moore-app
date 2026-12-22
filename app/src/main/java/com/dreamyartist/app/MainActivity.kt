@@ -1,6 +1,10 @@
 package com.dreamyartist.app
 
 import android.os.Bundle
+<<<<<<< HEAD
+import com.dreamyartist.app.ui.screens.MooreScreen
+=======
+>>>>>>> 823a4898ca2d2aacbe9508a2f0f4ce24b92d0704
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -128,6 +132,10 @@ private fun Home(state: MainUiState, profile: ProfileDto) {
         ) { current ->
             when (current) {
                 0 -> Notice("Hola, ${profile.displayName ?: profile.username}. Tienes ${profile.totems} totems.")
+<<<<<<< HEAD
+                1 -> MooreScreen(profile.id)
+=======
+>>>>>>> 823a4898ca2d2aacbe9508a2f0f4ce24b92d0704
                 4 -> ProfileScreen(
                     profile = profile,
                     friendsCount = state.friendsCount,

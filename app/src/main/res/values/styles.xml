@@ -1,0 +1,1 @@
+<resources><color name="icon_bg">#F8D57E</color><color name="splash">#110F17</color><style name="App" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/splash</item></style></resources>

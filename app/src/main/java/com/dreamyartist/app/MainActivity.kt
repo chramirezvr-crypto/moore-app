@@ -1,6 +1,23 @@
 package com.dreamyartist.app
 
 import android.os.Bundle
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Group
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.sp
 import com.dreamyartist.app.ui.screens.MooreScreen
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -96,8 +113,9 @@ class MainActivity : ComponentActivity() {
 
 private val tabs = listOf(
     "Principal" to Icons.Default.Home,
-    "Moore" to Icons.Default.Image,
-    "Retos" to Icons.Default.Star,
+    "Moore" to Icons.Default.Explore,
+    "Retos" to Icons.Default.GridView,
+    "Miembros" to Icons.Default.Group,
     "Mensajes" to Icons.Default.Email,
     "Perfil" to Icons.Default.Person,
 )
@@ -105,15 +123,25 @@ private val tabs = listOf(
 @Composable
 private fun Home(state: MainUiState, profile: ProfileDto) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    Scaffold(bottomBar = {
-        NavigationBar {
-            tabs.forEachIndexed { i, (name, icon) ->
-                NavigationBarItem(
-                    selected = tab == i,
-                    onClick = { tab = i },
-                    icon = { Icon(icon, contentDescription = name) },
-                    label = { Text(name, maxLines = 1) },
-                )
+    Scaffold(topBar = { Header(profile.totems) }, bottomBar = {
+        Surface(
+            Modifier.navigationBarsPadding().padding(horizontal = 10.dp, vertical = 8.dp),
+            shape = RoundedCornerShape(32.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant,
+        ) {
+            Row(Modifier.fillMaxWidth().padding(6.dp)) {
+                tabs.forEachIndexed { i, (name, icon) ->
+                    val color = if (tab == i) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurfaceVariant
+                    Column(
+                        Modifier.weight(1f).clip(RoundedCornerShape(24.dp))
+                            .clickable { tab = i }.padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Icon(icon, contentDescription = name, tint = color)
+                        Text(name, color = color, fontSize = 10.sp, maxLines = 1)
+                    }
+                }
             }
         }
     }) { padding ->
@@ -130,7 +158,7 @@ private fun Home(state: MainUiState, profile: ProfileDto) {
             when (current) {
                 0 -> Notice("Hola, ${profile.displayName ?: profile.username}. Tienes ${profile.totems} totems.")
                 1 -> MooreScreen(profile.id)
-                4 -> ProfileScreen(
+                5 -> ProfileScreen(
                     profile = profile,
                     friendsCount = state.friendsCount,
                     likesReceived = state.likesReceived,
@@ -139,6 +167,22 @@ private fun Home(state: MainUiState, profile: ProfileDto) {
                 else -> Notice("${tabs[current].first}: próximamente")
             }
         }
+    }
+}
+
+@Composable
+private fun Header(totems: Int) {
+    Row(
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant)
+            .statusBarsPadding().padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(painterResource(R.drawable.logo), null, Modifier.size(40.dp).clip(CircleShape))
+        Text(
+            "Dreamy & Artist", Modifier.weight(1f).padding(start = 10.dp),
+            style = MaterialTheme.typography.titleLarge,
+        )
+        Text("🐼 $totems", style = MaterialTheme.typography.titleMedium)
     }
 }
 

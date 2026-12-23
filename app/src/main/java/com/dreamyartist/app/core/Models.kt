@@ -37,4 +37,5 @@ data class ThemeDto(
     @SerialName("primary_color") val primary: String,
     @SerialName("accent_color") val accent: String,
     @SerialName("background_color") val background: String,
+    @SerialName("surface_color") val surface: String? = null,
 )

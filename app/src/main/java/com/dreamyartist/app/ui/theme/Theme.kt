@@ -6,6 +6,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import com.dreamyartist.app.core.ThemeDto
 
@@ -52,6 +53,9 @@ fun DreamyArtistTheme(
                 tertiary = hex(t.accent),
                 background = bg, onBackground = text,
                 surface = bg, onSurface = text,
+                surfaceVariant = t.surface?.let { runCatching { hex(it) }.getOrNull() }
+                    ?: primary.copy(alpha = .14f).compositeOver(bg),
+                onSurfaceVariant = text.copy(alpha = .65f),
             )
         }.getOrNull()
     } ?: base

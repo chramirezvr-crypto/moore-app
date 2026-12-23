@@ -1,6 +1,7 @@
 package com.dreamyartist.app
 
 import android.os.Bundle
+import com.dreamyartist.app.ui.screens.RetosScreen
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -158,6 +159,7 @@ private fun Home(state: MainUiState, profile: ProfileDto) {
             when (current) {
                 0 -> Notice("Hola, ${profile.displayName ?: profile.username}. Tienes ${profile.totems} totems.")
                 1 -> MooreScreen(profile.id)
+                2 -> RetosScreen(profile.id)
                 5 -> ProfileScreen(
                     profile = profile,
                     friendsCount = state.friendsCount,
